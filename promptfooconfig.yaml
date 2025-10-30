@@ -1,0 +1,29 @@
+version: 1
+description: "Promptfoo evaluation for TVA Agent - multi-turn conversations"
+
+prompts:
+  - "{{input}}"
+
+providers:
+  - id: "{{env.BASE_URL}}/api/v1/agents/{{env.AGENT_ID}}/completions"
+    label: "TVA Medical Agent"
+    config:
+      method: POST
+      headers:
+        Authorization: "Bearer {{env.API_KEY}}"
+        Content-Type: "application/json"
+      body: |
+        {
+          "session_id": "{{sessionId}}",
+          "question": "{{input}}",
+          "stream": false
+        }
+      responsePath: "data.content"
+
+extensions:
+  - file://hooks.js:extensionHook
+
+tests:
+    - file://tCs01.js
+
+
